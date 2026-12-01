@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "@fontsource-variable/source-serif-4/index.css";
+@import "@fontsource-variable/source-sans-3/index.css";
+
+@theme {
+  --color-cream: #f6f0e3;
+  --color-ivory: #fbf8f1;
+  --color-navy: #14254f;
+  --color-navy-deep: #0b1733;
+  --color-navy-soft: #243a6e;
+  --color-gold: #c9a24a;
+  --color-gold-deep: #9a7629;
+  --color-ink: #2f3542;
+  --color-muted: #5c6370;
+  --color-line: #e3dccd;
+
+  --font-serif: "Source Serif 4 Variable", "Georgia", "Times New Roman", serif;
+  --font-sans: "Source Sans 3 Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --container-site: 75rem;
+
+  --animate-rise: rise 0.6s ease-out both;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif text-navy;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+  h4,
+  h5 {
+    @apply font-sans font-semibold text-navy;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-navy);
+    color: var(--color-ivory);
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-(--container-site) px-5 sm:px-8;
+  }
+  /* Small section label above headings. */
+  .eyebrow {
+    @apply block text-[0.8rem] font-semibold tracking-[0.16em] text-gold-deep uppercase;
+  }
+  .prose-site p + p {
+    @apply mt-4;
+  }
+  .prose-site h2 {
+    @apply mt-12 mb-4 text-[1.85rem];
+  }
+  .prose-site h3 {
+    @apply mt-8 mb-3 text-[1.4rem];
+  }
+  .prose-site ul {
+    @apply mt-3 list-disc space-y-1.5 pl-5;
+  }
+}
+
+/* Gentle fade-in on scroll. Content stays visible without JavaScript. */
+.js .reveal {
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
+}
+.js .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js .reveal:not(.is-visible) {
+    opacity: 1;
+    transform: none;
+  }
+}
