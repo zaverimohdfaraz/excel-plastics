@@ -106,8 +106,8 @@ export default function HomePage() {
     <>
       {/* 1 — Hero */}
       <section className="relative isolate overflow-hidden bg-navy-deep">
-        <Image src={images.hero.src} alt={images.hero.alt} fill priority sizes="100vw" className="-z-20 object-cover" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep via-navy-deep/90 to-navy-deep/55" />
+        <Image src={images.hero.src} alt={images.hero.alt} fill preload sizes="100vw" className="-z-20 object-cover" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy-deep via-navy-deep/90 to-navy-deep/55" />
         <div className="container-site grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-[1.25fr_1fr] lg:py-28">
           <div className="animate-rise">
             <p className="eyebrow !text-gold">Reprocessed PP &amp; HDPE · Sewree, Mumbai</p>
@@ -306,7 +306,7 @@ export default function HomePage() {
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover opacity-80 transition duration-500 group-hover:scale-105 group-hover:opacity-60"
                   />
-                  <span className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/30 to-transparent" />
+                  <span className="absolute inset-0 bg-linear-to-t from-navy-deep via-navy-deep/30 to-transparent" />
                   <span className="absolute inset-x-0 bottom-0 p-5">
                     <span className="block font-serif text-[1.4rem] leading-tight text-ivory">{a.title}</span>
                     <span className="mt-1 block text-[0.85rem] text-ivory/80">{a.polymers}</span>
@@ -415,7 +415,7 @@ export default function HomePage() {
         <div className="container-site">
           <div className="reveal relative isolate overflow-hidden rounded bg-navy px-6 py-14 sm:px-12 lg:px-16">
             <Image src={images.custom.src} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-35" />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/90 to-navy/40" />
+            <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy via-navy/90 to-navy/40" />
             <div className="max-w-2xl">
               <p className="eyebrow text-gold">Custom requirements</p>
               <h2 className="mt-3 text-[2rem] text-ivory sm:text-[2.6rem]">Looking for a Specific Grade, Colour or MFI?</h2>
@@ -452,7 +452,7 @@ export default function HomePage() {
                 className={`reveal group relative overflow-hidden rounded ${i === 0 ? "col-span-2 row-span-2" : ""} ${i === 3 ? "md:col-span-2" : ""} ${i === 7 ? "hidden md:block" : ""}`}
               >
                 <Image src={g.src} alt={g.alt} fill sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"} className="object-cover transition duration-500 group-hover:scale-105" />
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/80 to-transparent p-3 text-[0.85rem] font-semibold text-ivory opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-navy-deep/80 to-transparent p-3 text-[0.85rem] font-semibold text-ivory opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
                   {g.caption}
                 </span>
               </Link>

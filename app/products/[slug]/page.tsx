@@ -69,7 +69,7 @@ export default async function ProductPage({ params }: Props) {
         <div className="container-site grid gap-10 pb-14 lg:grid-cols-2 lg:gap-14 lg:pb-20">
           <div>
             <div className="relative aspect-square overflow-hidden rounded border border-line bg-white">
-              <Image src={p.image} alt={p.imageAlt} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              <Image src={p.image} alt={p.imageAlt} fill preload sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
               <span className="absolute top-4 left-4 flex gap-2">
                 <PolymerBadge polymer={p.polymer} />
                 <RecycledBadge />

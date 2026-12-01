@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
@@ -46,6 +47,9 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   turbopack: {
+    // Pin the root to this project so a stray lockfile in a parent folder
+    // (e.g. C:\Users\ADMIN\package-lock.json) isn't picked up as the workspace root.
+    root: path.resolve(__dirname),
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

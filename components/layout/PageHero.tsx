@@ -15,8 +15,8 @@ interface PageHeroProps {
 export function PageHero({ eyebrow, title, intro, crumbs, image, children }: PageHeroProps) {
   return (
     <section className="relative isolate overflow-hidden bg-navy-deep">
-      <Image src={image.src} alt={image.alt} fill priority sizes="100vw" className="-z-10 object-cover opacity-45" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep via-navy-deep/85 to-navy-deep/30" />
+      <Image src={image.src} alt={image.alt} fill preload sizes="100vw" className="-z-10 object-cover opacity-45" />
+      <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy-deep via-navy-deep/85 to-navy-deep/30" />
       <div className="container-site py-16 sm:py-20 lg:py-24">
         <Breadcrumbs items={crumbs} tone="dark" />
         <p className="eyebrow mt-8 text-gold">{eyebrow}</p>

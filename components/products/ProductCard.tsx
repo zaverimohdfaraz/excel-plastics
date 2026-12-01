@@ -13,7 +13,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
           src={p.image}
           alt=""
           fill
-          priority={priority}
+          preload={priority}
           sizes="(min-width: 1280px) 380px, (min-width: 768px) 45vw, 100vw"
           className="object-cover"
         />

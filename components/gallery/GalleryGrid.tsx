@@ -63,10 +63,12 @@ export function GalleryGrid({ items, categories }: { items: GalleryImage[]; cate
                 alt={img.alt}
                 width={img.width}
                 height={img.height}
+                // First row is above the fold (and the LCP after filtering): don't lazy-load it.
+                loading={i < 3 ? "eager" : undefined}
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 className="h-auto w-full transition duration-500 group-hover:scale-[1.03]"
               />
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/85 to-transparent px-4 pt-8 pb-3 text-[0.9rem] font-semibold text-ivory">
+              <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-navy-deep/85 to-transparent px-4 pt-8 pb-3 text-[0.9rem] font-semibold text-ivory">
                 {img.caption}
                 <span className="block text-[0.75rem] font-normal text-ivory/70">{img.category}</span>
               </span>
