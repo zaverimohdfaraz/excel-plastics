@@ -1,3 +1,4 @@
+import { stock } from "./images";
 import type { Application } from "@/types";
 
 export const applications: Application[] = [
@@ -8,8 +9,8 @@ export const applications: Application[] = [
     detail:
       "Crates need a good balance of stiffness and impact strength. Reprocessed PP in natural, red, green and black is widely used, and some HDPE grades are also used for crates.",
     polymers: "PP; selected HDPE grades",
-    image: "/images/products/pp-green.webp",
-    imageAlt: "Green PP granules used for crates",
+    image: stock.cratesIndia.src,
+    imageAlt: stock.cratesIndia.alt,
     productSlugs: ["pp-green", "pp-red", "pp-black", "hdpe-reprocessed-grey"],
   },
   {
@@ -30,8 +31,8 @@ export const applications: Application[] = [
     detail:
       "Furniture is usually injection moulded from PP. Our feedstock includes old plastic chairs, so this material is well suited to the application.",
     polymers: "PP",
-    image: "/images/products/pp-red.webp",
-    imageAlt: "Red PP granules used for plastic chairs",
+    image: stock.chairs.src,
+    imageAlt: stock.chairs.alt,
     productSlugs: ["pp-reprocessed-natural", "pp-red", "pp-milky-white"],
   },
   {
@@ -41,8 +42,8 @@ export const applications: Application[] = [
     detail:
       "Blow moulding needs a low-MFI HDPE with good melt strength. Grade suitability must be confirmed for each product. Food and chemical-contact uses need specific verification.",
     polymers: "HDPE (low MFI, blow grades)",
-    image: "/images/products/hdpe-blue.webp",
-    imageAlt: "Blue plastic granules for drums and containers",
+    image: stock.barrels.src,
+    imageAlt: stock.barrels.alt,
     productSlugs: ["hdpe-reprocessed-grey", "hdpe-blue"],
   },
   {
@@ -52,8 +53,8 @@ export const applications: Application[] = [
     detail:
       "Extrusion uses low-MFI HDPE. Reprocessed HDPE is common in non-pressure pipes and conduits. Pressure and potable-water pipes follow strict standards and are excluded unless specifically confirmed.",
     polymers: "HDPE",
-    image: "/images/products/hdpe-reprocessed-grey.webp",
-    imageAlt: "Grey reprocessed HDPE granules for pipes and conduits",
+    image: stock.pipes.src,
+    imageAlt: stock.pipes.alt,
     productSlugs: ["hdpe-reprocessed-grey"],
   },
   {
@@ -63,8 +64,8 @@ export const applications: Application[] = [
     detail:
       "Industrial parts often use black reprocessed PP, which hides colour variation and performs well in utility products.",
     polymers: "PP; HDPE for some pallets",
-    image: "/images/products/pp-black.webp",
-    imageAlt: "Black PP granules for pallets and industrial components",
+    image: stock.forklift.src,
+    imageAlt: stock.forklift.alt,
     productSlugs: ["pp-black", "hdpe-reprocessed-grey"],
   },
   {

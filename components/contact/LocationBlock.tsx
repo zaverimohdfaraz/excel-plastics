@@ -54,7 +54,7 @@ export function ContactDetails({ tone = "light" }: { tone?: "light" | "dark" }) 
               </a>{" "}
               <span className={soft}>
                 · {c.name}
-                {c.primary ? " (WhatsApp)" : ""}
+                {c.primary ? "" : ""}
               </span>
             </li>
           ))}

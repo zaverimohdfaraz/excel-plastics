@@ -3,7 +3,7 @@ import { Cog, Droplets, Filter, Flame, PackageCheck, Recycle, ScanSearch, Scisso
 import { PageHero } from "@/components/layout/PageHero";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/Section";
-import { images } from "@/data/images";
+import { factory, images, machines, stock } from "@/data/images";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -19,28 +19,28 @@ const stages = [
     stage: "Material sourcing",
     title: "Collecting suitable plastic scrap",
     text: "Rigid post-consumer and post-industrial PP and HDPE is collected, including old plastic chairs, shampoo bottles, crates, and caps and tops. Choosing the right feedstock is the first step towards consistent granules.",
-    image: "/images/products/plastic-reprocess-material.webp",
+    image: stock.caps.src,
   },
   {
     icon: ScanSearch,
     stage: "Sorting & segregation",
     title: "Separating by polymer and colour",
     text: "Material is sorted by polymer (PP or HDPE) and by colour. Metal, labels, paper and other contaminants are removed. Good sorting has the biggest effect on colour consistency and processing behaviour.",
-    image: "/images/sections/closeup-red.webp",
+    image: stock.shreddedSorting.src,
   },
   {
     icon: Scissors,
     stage: "Size reduction",
     title: "Crushing into flakes",
-    text: "In a typical line, sorted items go through an industrial crusher or granulator, which cuts bulky parts into small, uniform flakes that are easier to wash and melt.",
-    image: "/images/sections/closeup-grey.webp",
+    text: "Sorted items are fed into heavy-duty crushers (grinders), which cut buckets, crates and chairs into small, uniform flakes that are easier to wash and melt.",
+    image: machines.crusherBlue.src,
   },
   {
     icon: Droplets,
     stage: "Washing",
     title: "Washing and separating",
-    text: "Flakes are washed to remove dirt and residues. In float-sink tanks, PP and HDPE float on water while heavier plastics and contaminants sink, which helps separate polymers.",
-    image: "/images/sections/closeup-milky.webp",
+    text: "Flakes are washed in a belt-driven washing machine to remove dirt and residues. In float-sink tanks, PP and HDPE float on water while heavier plastics and contaminants sink, which helps separate polymers.",
+    image: machines.washing.src,
   },
   {
     icon: Wind,
@@ -53,21 +53,21 @@ const stages = [
     icon: Flame,
     stage: "Extrusion",
     title: "Melting and homogenising",
-    text: "Clean, dry flakes are fed into a recycling extruder, typically single-screw, where they are melted and mixed into a uniform melt. Venting removes trapped gases and volatiles.",
-    image: "/images/sections/closeup-black.webp",
+    text: "Clean, dry flakes are fed through a hopper into a single-screw recycling extruder, where heater bands melt and mix them into a uniform melt. Venting removes trapped gases and volatiles.",
+    image: factory.lineHopper.src,
   },
   {
     icon: Filter,
     stage: "Melt filtration",
     title: "Screening out impurities",
     text: "The melt passes through filter screens, often in a hydraulic screen changer, which catch fine impurities and unmelted particles before the granules are formed.",
-    image: "/images/sections/closeup-blue.webp",
+    image: factory.lineWide.src,
   },
   {
     icon: Cog,
     stage: "Pelletising",
     title: "Forming uniform granules",
-    text: "Filtered melt is formed into granules: as strands that are water-cooled and cut by a strand pelletiser, or cut at the die face in a water-ring pelletiser. The result is the familiar cylindrical granule.",
+    text: "The filtered melt leaves the die as strands, which are pulled through a water-cooling bath and cut into granules by a strand pelletiser (cutter), run from a simple control panel. The result is the familiar cylindrical granule.",
     image: "/images/sections/closeup-green.webp",
   },
   {
@@ -75,14 +75,14 @@ const stages = [
     stage: "Inspection & packing",
     title: "Checking and bagging",
     text: "Granules are checked for appearance, colour and consistency, then packed. Packing format is confirmed with each buyer; 25 kg bags are a common option.",
-    image: "/images/products/pp-milky-white.webp",
+    image: stock.sacksGodown.src,
   },
   {
     icon: Truck,
     stage: "Dispatch",
     title: "Delivering to manufacturers",
     text: "Packed material is dispatched to the buyer as agreed. Delivery arrangements are confirmed on enquiry.",
-    image: "/images/products/pp-black.webp",
+    image: stock.truckLoaded.src,
   },
 ];
 

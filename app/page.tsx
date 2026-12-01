@@ -31,7 +31,7 @@ import { applications } from "@/data/applications";
 import { company } from "@/data/company";
 import { homeFaqs } from "@/data/faqs";
 import { galleryImages } from "@/data/gallery";
-import { images } from "@/data/images";
+import { factory, images, machines, stock } from "@/data/images";
 import { featuredProducts, productOptions, products } from "@/data/products";
 import { faqJsonLd, pageMetadata } from "@/lib/seo";
 import { telLink, whatsappLink } from "@/lib/whatsapp";
@@ -49,6 +49,13 @@ const heroLine = [
   { icon: Factory, title: "Extrusion & pelletising", text: "Melted, filtered and cut into uniform granules" },
   { icon: Gauge, title: "Inspection", text: "Appearance, colour and consistency checks" },
   { icon: Truck, title: "Packing & dispatch", text: "Packed and delivered as agreed" },
+];
+
+const operations = [
+  { title: "PP feedstock", text: "Used PP caps, buckets, crates and chairs, sorted by colour and grade.", image: stock.caps, href: "/recycling-process" },
+  { title: "Crushing & washing", text: "Heavy-duty crushers and washing turn sorted PP into clean regrind.", image: machines.crusherBlue, href: "/recycling-process" },
+  { title: "Extrusion & pelletising", text: "Regrind is melted, cooled as strands and cut into uniform granules.", image: factory.lineHopper, href: "/recycling-process" },
+  { title: "Godown & dispatch", text: "Granules packed in white PP sacks, stored and dispatched as agreed.", image: stock.truckLoaded, href: "/contact" },
 ];
 
 const heroFigures: [string, string][] = [
@@ -106,15 +113,16 @@ export default function HomePage() {
     <>
       {/* 1 — Hero */}
       <section className="relative isolate overflow-hidden bg-navy-deep">
-        <Image src={images.hero.src} alt={images.hero.alt} fill preload sizes="100vw" className="-z-20 object-cover" />
-        <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy-deep via-navy-deep/90 to-navy-deep/55" />
-        <div className="container-site grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-[1.25fr_1fr] lg:py-28">
-          <div className="animate-rise">
+        <Image src={images.hero.src} alt={images.hero.alt} fill preload sizes="100vw" className="-z-20 -scale-x-100 object-cover" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy-deep via-navy-deep/80 to-navy-deep/0 lg:via-navy-deep/70" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-linear-to-t from-navy-deep/70 to-transparent" />
+        <div className="container-site py-20 sm:py-28 lg:py-36">
+          <div className="max-w-2xl animate-rise">
             <p className="eyebrow !text-gold">Reprocessed PP &amp; HDPE · Sewree, Mumbai</p>
             <h1 className="mt-5 text-[2.4rem] text-ivory sm:text-[3.1rem] lg:text-[3.5rem]">
               Quality Reprocessed Plastic Granules for Industrial Applications.
             </h1>
-            <p className="mt-6 max-w-xl text-[1.15rem] leading-relaxed text-ivory/85">
+            <p className="mt-6 max-w-xl text-[1.15rem] leading-relaxed text-ivory/90">
               Over 25 years of experience, now backed by modern processing and digital ordering. Recycled PP and HDPE granules, consistent grades and free samples for manufacturers.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -129,31 +137,22 @@ export default function HomePage() {
               </a>
             </div>
           </div>
-
-          <div className="animate-rise border border-ivory/15 bg-navy-deep/70 p-7 backdrop-blur-sm [animation-delay:120ms] sm:p-8">
-            <p className="eyebrow !text-gold">Production capability</p>
-            <p className="mt-2 font-serif text-[1.5rem] font-semibold text-ivory">From scrap to specification-ready granules</p>
-            <ol className="mt-6 space-y-0">
-              {heroLine.map(({ icon: Icon, title, text }, i) => (
-                <li key={title} className="relative flex gap-4 pb-5 last:pb-0">
-                  {i < heroLine.length - 1 ? <span className="absolute top-9 bottom-0 left-[1.05rem] w-px bg-ivory/20" aria-hidden="true" /> : null}
-                  <span className="flex h-[2.1rem] w-[2.1rem] shrink-0 items-center justify-center border border-gold/60 text-gold">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <span>
-                    <span className="block font-semibold text-ivory">{title}</span>
-                    <span className="block text-[0.9rem] text-ivory/65">{text}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-            <Link href="/recycling-process" className="mt-6 inline-flex items-center gap-1.5 text-[0.92rem] font-semibold text-gold hover:text-ivory">
-              See our process <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
         </div>
 
-        <div className="border-t border-ivory/10 bg-navy-deep/80">
+        <div className="border-t border-ivory/10 bg-navy-deep/85 backdrop-blur-sm">
+          <ol className="container-site grid grid-cols-2 gap-y-4 py-5 sm:grid-cols-3 lg:grid-cols-5">
+            {heroLine.map(({ icon: Icon, title }) => (
+              <li key={title} className="flex items-center gap-3 text-[0.92rem] font-semibold text-ivory/90">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-gold/60 text-gold">
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                </span>
+                {title}
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="border-t border-ivory/10 bg-navy-deep">
           <dl className="container-site grid grid-cols-2 lg:grid-cols-4">
             {heroFigures.map(([value, label]) => (
               <div key={label} className="border-ivory/10 py-6 pr-4 lg:border-r lg:pl-8 lg:first:pl-0 lg:last:border-r-0">
@@ -166,12 +165,99 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 4 — Products */}
+      <section id="products" className="bg-cream py-20 lg:py-28">
+        <div className="container-site">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeading
+              eyebrow="Our range"
+              title="Explore Our Reprocessed Plastic Granules."
+              intro="Recycled PP and HDPE in multiple colours. Every product has a detailed technical page with indicative MFI, density, processing and applications."
+            />
+            <ButtonLink href="/products" variant="outline" className="shrink-0">
+              View full catalogue <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </ButtonLink>
+          </div>
+          <div className="mt-10">
+            <Suspense fallback={<StaticProductGrid products={featuredProducts.slice(0, 6)} />}>
+              <ProductCatalog products={featuredProducts.slice(0, 6)} />
+            </Suspense>
+          </div>
+        </div>
+      </section>
+
+      {/* Operations band — production, storage, dispatch */}
+      <section aria-labelledby="ops-title" className="bg-white py-16 lg:py-20">
+        <div className="container-site">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="eyebrow">Inside our operations</p>
+              <h2 id="ops-title" className="mt-3 text-[1.85rem] sm:text-[2.3rem]">
+                From PP Scrap to Ready Material, Under One Roof.
+              </h2>
+            </div>
+            <ButtonLink href="/gallery" variant="outline" className="shrink-0">
+              View gallery <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </ButtonLink>
+          </div>
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {operations.map((o) => (
+              <li key={o.title} className="reveal group">
+                <Link href={o.href} className="block">
+                  <span className="relative block aspect-[4/3] overflow-hidden bg-cream">
+                    <Image src={o.image.src} alt={o.image.alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
+                  </span>
+                  <span className="mt-4 block border-l-2 border-gold pl-4">
+                    <span className="block font-serif text-[1.3rem] font-semibold text-navy">{o.title}</span>
+                    <span className="mt-1 block text-[0.95rem] text-muted">{o.text}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 6 — Applications */}
+      <section className="bg-cream py-20 lg:py-28">
+        <div className="container-site">
+          <SectionHeading
+            eyebrow="Applications"
+            title="Materials Designed for Diverse Plastic Applications."
+            intro="Where reprocessed PP and HDPE are commonly used. Suitability always depends on grade and end-use."
+          />
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {applications.map((a) => (
+              <li key={a.slug} className="reveal">
+                <Link href={`/applications#${a.slug}`} className="group relative block aspect-[4/3] overflow-hidden rounded bg-navy-deep">
+                  <Image
+                    src={a.image}
+                    alt={a.imageAlt}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover opacity-80 transition duration-500 group-hover:scale-105 group-hover:opacity-60"
+                  />
+                  <span className="absolute inset-0 bg-linear-to-t from-navy-deep via-navy-deep/30 to-transparent" />
+                  <span className="absolute inset-x-0 bottom-0 p-5">
+                    <span className="block font-serif text-[1.4rem] leading-tight text-ivory">{a.title}</span>
+                    <span className="mt-1 block text-[0.85rem] text-ivory/80">{a.polymers}</span>
+                    <span className="mt-2 inline-flex items-center gap-1 text-[0.82rem] font-bold text-gold">
+                      Explore <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* 3 — About */}
       <section className="py-20 lg:py-28">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="reveal relative">
             <div className="relative aspect-[4/3] overflow-hidden rounded">
-              <Image src={images.about.src} alt={images.about.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              <Image src={images.about.src} alt={images.about.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-top" />
             </div>
           </div>
           <div className="reveal">
@@ -245,27 +331,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4 — Products */}
-      <section id="products" className="bg-cream py-20 lg:py-28">
-        <div className="container-site">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading
-              eyebrow="Our range"
-              title="Explore Our Reprocessed Plastic Granules."
-              intro="Recycled PP and HDPE in multiple colours. Every product has a detailed technical page with indicative MFI, density, processing and applications."
-            />
-            <ButtonLink href="/products" variant="outline" className="shrink-0">
-              View full catalogue <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </ButtonLink>
-          </div>
-          <div className="mt-10">
-            <Suspense fallback={<StaticProductGrid products={featuredProducts.slice(0, 6)} />}>
-              <ProductCatalog products={featuredProducts.slice(0, 6)} />
-            </Suspense>
-          </div>
-        </div>
-      </section>
-
       {/* 5 — Why Excel Plastics */}
       <section className="bg-navy py-20 text-ivory lg:py-28">
         <div className="container-site">
@@ -287,58 +352,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6 — Applications */}
-      <section className="py-20 lg:py-28">
-        <div className="container-site">
-          <SectionHeading
-            eyebrow="Applications"
-            title="Materials Designed for Diverse Plastic Applications."
-            intro="Where reprocessed PP and HDPE are commonly used. Suitability always depends on grade and end-use."
-          />
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {applications.map((a) => (
-              <li key={a.slug} className="reveal">
-                <Link href={`/applications#${a.slug}`} className="group relative block aspect-[4/3] overflow-hidden rounded bg-navy-deep">
-                  <Image
-                    src={a.image}
-                    alt={a.imageAlt}
-                    fill
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover opacity-80 transition duration-500 group-hover:scale-105 group-hover:opacity-60"
-                  />
-                  <span className="absolute inset-0 bg-linear-to-t from-navy-deep via-navy-deep/30 to-transparent" />
-                  <span className="absolute inset-x-0 bottom-0 p-5">
-                    <span className="block font-serif text-[1.4rem] leading-tight text-ivory">{a.title}</span>
-                    <span className="mt-1 block text-[0.85rem] text-ivory/80">{a.polymers}</span>
-                    <span className="mt-2 inline-flex items-center gap-1 text-[0.82rem] font-bold text-gold">
-                      Explore <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* 7 — Material sourcing */}
       <section className="bg-cream py-20 lg:py-28">
         <div className="container-site grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <div className="reveal grid grid-cols-2 gap-4">
             <div className="relative col-span-2 aspect-[16/9] overflow-hidden rounded">
-              <Image src={images.process.src} alt={images.process.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+              <Image src={stock.caps.src} alt={stock.caps.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
             </div>
             <div className="relative aspect-square overflow-hidden rounded">
-              <Image src={images.sourcing.src} alt={images.sourcing.alt} fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
+              <Image src={stock.scrapSack.src} alt={stock.scrapSack.alt} fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
             </div>
             <div className="relative aspect-square overflow-hidden rounded">
-              <Image src="/images/sections/closeup-red.webp" alt="Red reprocessed PP granules" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
+              <Image src={stock.shreddedSorting.src} alt={stock.shreddedSorting.alt} fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
             </div>
           </div>
           <div className="reveal">
             <SectionHeading eyebrow="Material sourcing" title="Good Granules Start With the Right Scrap." />
             <p className="mt-5 text-[1.03rem]">
-              We reprocess everyday PP and HDPE items into granules for further manufacturing. Careful sorting by polymer and colour, and removal of contaminants, decide how consistent the final granules will be.
+              Our main focus is polypropylene (PP). We reprocess everyday PP and HDPE items into granules for further manufacturing. Careful sorting by polymer and colour, and removal of contaminants, decide how consistent the final granules will be.
             </p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {feedstock.map((f) => (

@@ -5,7 +5,7 @@ import { PageHero } from "@/components/layout/PageHero";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/Section";
 import { company } from "@/data/company";
-import { images } from "@/data/images";
+import { images, stock } from "@/data/images";
 import { products } from "@/data/products";
 import { pageMetadata } from "@/lib/seo";
 
@@ -51,13 +51,13 @@ export default function AboutPage() {
           </div>
           <div className="grid grid-cols-2 gap-4 self-start">
             <div className="relative col-span-2 aspect-[16/10] overflow-hidden rounded">
-              <Image src="/images/sections/closeup-natural.webp" alt="Natural white PP granules close-up" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+              <Image src={stock.factoryHall.src} alt={stock.factoryHall.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
             </div>
             <div className="relative aspect-square overflow-hidden rounded">
-              <Image src="/images/products/pp-green.webp" alt="Green PP granules" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
+              <Image src={stock.sacksStacked.src} alt={stock.sacksStacked.alt} fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
             </div>
             <div className="relative aspect-square overflow-hidden rounded">
-              <Image src="/images/products/pp-black.webp" alt="Black PP granules" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
+              <Image src={stock.cratesWarehouse.src} alt={stock.cratesWarehouse.alt} fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
             </div>
           </div>
         </div>

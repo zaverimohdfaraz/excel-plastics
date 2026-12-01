@@ -45,6 +45,18 @@ npm audit
 
 Gallery categories appear automatically once they contain an image.
 
+### Stock photographs
+
+Scene photos (machinery, godown, sacks, trucks, crates) are royalty-free **Pexels** images (Pexels License: free for commercial use, no attribution required). They are listed in `data/images.ts` → `stock` and served through Next.js image optimisation from the site's own domain (`images.pexels.com` is allowed in `next.config.ts`). Replace any of them with Excel Plastics' own photos by changing the entry's `src` to a local file.
+
+### Factory videos
+
+`components/media/LoopVideo.tsx` plays short, silent, looping clips. It only plays while on screen and respects reduced-motion settings.
+
+1. Export a 5–10 s clip as MP4 (H.264), muted, about 720 px wide, under ~2 MB (e.g. `ffmpeg -i in.mp4 -an -t 8 -vf scale=720:-2 -c:v libx264 -crf 27 -preset veryfast -movflags +faststart out.mp4`).
+2. Put it in `public/videos/` and add it to `data/videos.ts` with a poster image.
+3. Render `<LoopVideo src=… poster=… label=… className="absolute inset-0 h-full w-full object-cover" />` inside any image slot (e.g. the homepage operations band).
+
 ### Replacing the logo
 
 Replace the SVG in `components/brand/Logo.tsx` (or render an `<Image>` of the official logo there) and replace `app/icon.svg`. Every page uses this one component.
