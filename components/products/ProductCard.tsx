@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { WaveStrip } from "../brand/WaveStrip";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Product } from "@/types";
@@ -13,11 +14,12 @@ export function ProductCard({ product, priority = false }: { product: Product; p
           src={p.image}
           alt=""
           fill
-          preload={priority}
+          priority={priority}
           sizes="(min-width: 1280px) 380px, (min-width: 768px) 45vw, 100vw"
           className="object-cover"
         />
       </Link>
+      <WaveStrip />
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-center justify-between gap-3">
           <PolymerBadge polymer={p.polymer} />

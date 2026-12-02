@@ -9,7 +9,7 @@ export function MapEmbed({ className = "" }: { className?: string }) {
       <iframe
         title={`Map showing ${company.name}, ${company.address.locality}`}
         src={company.maps.embed}
-        className="h-full min-h-[320px] w-full"
+        className="h-full min-h-80 w-full"
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
         allowFullScreen

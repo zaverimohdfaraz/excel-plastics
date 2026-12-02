@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { WaveStrip } from "@/components/brand/WaveStrip";
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { applications } from "@/data/applications";
 import { activeSocialLinks, company } from "@/data/company";
@@ -14,6 +15,7 @@ export function Footer() {
   const socials = activeSocialLinks();
   return (
     <footer className="bg-navy-deep text-ivory/75">
+      <WaveStrip />
       <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
           <Logo tone="dark" />

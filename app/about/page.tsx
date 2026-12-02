@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "About Us — Family-Led, 25+ Years in Reprocessed Plastics",
   description:
-    "Excel Plastics is a family-led business in Sewree, Mumbai, run by Junaid, Faisal and Faraz Zaveri, with over 25 years of experience in reprocessed PP and HDPE plastic granules.",
+    "Excel Plastics is a family-led business in Sewree, Mumbai, run by Junaid and Faisal Zaveri, with over 25 years of experience in reprocessed PP and HDPE plastic granules.",
   path: "/about",
 });
 
@@ -40,10 +40,10 @@ export default function AboutPage() {
             <p className="eyebrow">Who we are</p>
             <h2 className="!mt-3 text-[2.4rem]">Experience You Can Talk To Directly.</h2>
             <p>
-              {company.name} is a family-led plastic materials business based at Fosberry Road, Sewree East, Mumbai. With over {company.experienceYears} years in the plastics trade, we have built our work around one specialisation: <strong>reprocessed (recycled) PP and HDPE plastic granules</strong> for manufacturers.
+              {company.name} is a family-led plastic materials business based at Fosberry Road, Sewree East, Mumbai. With over {company.experienceYears} years in the plastics industry, we have built our work around one specialisation: <strong>reprocessed (recycled) PP and HDPE plastic granules</strong> for manufacturers.
             </p>
             <p>
-              The business is led by <strong>{company.owner}</strong>, together with <strong>Faisal Zaveri</strong> and <strong>Faraz Zaveri</strong>. Buyers speak directly with the family, whether they are asking about a colour, comparing MFI ranges or arranging a sample.
+              The business is led by <strong>{company.owner}</strong>, together with <strong>Faisal Zaveri</strong>. Buyers speak directly with the family, whether they are asking about a colour, comparing MFI ranges or arranging a sample.
             </p>
             <p>
               We reprocess everyday plastic items such as old chairs, shampoo bottles, crates and caps into granules that injection moulders, blow moulders and extruders can use again. Careful sorting and an honest view of what each material can and cannot do are central to how we work.

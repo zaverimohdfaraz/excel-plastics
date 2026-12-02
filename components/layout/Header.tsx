@@ -92,7 +92,7 @@ export function Header() {
       </div>
 
       <header
-        className={`sticky top-0 z-40 border-b border-line bg-white transition-shadow ${
+        className={`sticky top-0 z-40 border-b border-line bg-white shadow-[inset_0_-3px_0_0_#c9a24a] transition-shadow ${
           scrolled ? "shadow-[0_4px_18px_-10px_rgba(11,23,51,0.3)]" : ""
         }`}
       >

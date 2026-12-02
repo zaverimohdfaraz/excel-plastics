@@ -23,13 +23,12 @@ export const company = {
   description:
     "Excel Plastics is a family-led plastic materials business in Sewree, Mumbai, with over 25 years of experience in reprocessed (recycled) PP and HDPE plastic granules for injection moulding, blow moulding and extrusion manufacturers.",
   shortDescription:
-    "Family-led supplier of reprocessed PP and HDPE plastic granules from Sewree, Mumbai — over 25 years in the plastics trade.",
+    "Family-led supplier of reprocessed PP and HDPE plastic granules from Sewree, Mumbai — over 25 years in the plastics industry.",
   owner: "Junaid Zaveri",
-  family: ["Junaid Zaveri", "Faisal Zaveri", "Faraz Zaveri"],
+  family: ["Junaid Zaveri", "Faisal Zaveri"],
   contacts: [
     { name: "Junaid Zaveri", phone: "+91 93225 55100", tel: "+919322555100", primary: true },
     { name: "Faisal Zaveri", phone: "+91 98214 82106", tel: "+919821482106", primary: false },
-    { name: "Faraz Zaveri", phone: "+91 89281 73115", tel: "+918928173115", primary: false },
   ],
   primaryPhone: "+91 93225 55100",
   primaryTel: "+919322555100",

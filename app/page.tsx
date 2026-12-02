@@ -113,9 +113,9 @@ export default function HomePage() {
     <>
       {/* 1 — Hero */}
       <section className="relative isolate overflow-hidden bg-navy-deep">
-        <Image src={images.hero.src} alt={images.hero.alt} fill preload sizes="100vw" className="-z-20 -scale-x-100 object-cover" />
-        <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy-deep via-navy-deep/80 to-navy-deep/0 lg:via-navy-deep/70" />
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-linear-to-t from-navy-deep/70 to-transparent" />
+        <Image src={images.hero.src} alt={images.hero.alt} fill priority sizes="100vw" className="-z-20 -scale-x-100 object-cover" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep via-navy-deep/80 to-navy-deep/0 lg:via-navy-deep/70" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-navy-deep/70 to-transparent" />
         <div className="container-site py-20 sm:py-28 lg:py-36">
           <div className="max-w-2xl animate-rise">
             <p className="eyebrow !text-gold">Reprocessed PP &amp; HDPE · Sewree, Mumbai</p>
@@ -237,7 +237,7 @@ export default function HomePage() {
                     sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                     className="object-cover opacity-80 transition duration-500 group-hover:scale-105 group-hover:opacity-60"
                   />
-                  <span className="absolute inset-0 bg-linear-to-t from-navy-deep via-navy-deep/30 to-transparent" />
+                  <span className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/30 to-transparent" />
                   <span className="absolute inset-x-0 bottom-0 p-5">
                     <span className="block font-serif text-[1.4rem] leading-tight text-ivory">{a.title}</span>
                     <span className="mt-1 block text-[0.85rem] text-ivory/80">{a.polymers}</span>
@@ -267,8 +267,7 @@ export default function HomePage() {
                 Excel Plastics is a family-led plastic materials business in Sewree, Mumbai. For over 25 years we have supplied reprocessed plastic granules to manufacturers who need dependable material at a sensible cost.
               </p>
               <p>
-                The business is run by <strong className="text-navy">Junaid Zaveri</strong>, together with <strong className="text-navy">Faisal Zaveri</strong> and{" "}
-                <strong className="text-navy">Faraz Zaveri</strong>. We focus on recycled PP and HDPE, and we take time to understand each buyer&apos;s product, process and quality expectations before recommending material.
+                The business is run by <strong className="text-navy">Junaid Zaveri</strong>, together with <strong className="text-navy">Faisal Zaveri</strong>. We focus on recycled PP and HDPE, and we take time to understand each buyer&apos;s product, process and quality expectations before recommending material.
               </p>
             </div>
             <ul className="mt-6 grid gap-2 sm:grid-cols-2">
@@ -291,7 +290,7 @@ export default function HomePage() {
           <SectionHeading
             align="center"
             eyebrow="Tradition, now with technology"
-            title="Twenty-Five Years of Trade. Now Online."
+            title="Twenty-Five Years in Plastics. Now Online."
             intro="The same family, the same direct relationships and the same material knowledge, now with digital tools that make choosing and ordering material faster."
           />
           <div className="mt-12 grid border border-line bg-white md:grid-cols-2">
@@ -301,7 +300,7 @@ export default function HomePage() {
               <ul className="mt-6 space-y-4">
                 {[
                   ["Family-run", "Owners who know the material and answer the phone themselves."],
-                  ["Relationships first", "Long-standing dealings with moulders and manufacturers across the trade."],
+                  ["Relationships first", "Long-standing dealings with moulders and manufacturers across the industry."],
                   ["Hands-on knowledge", "Sorting, colours and grades learned through years of daily work."],
                 ].map(([t, d]) => (
                   <li key={t} className="border-l-2 border-gold pl-4">
@@ -446,7 +445,7 @@ export default function HomePage() {
         <div className="container-site">
           <div className="reveal relative isolate overflow-hidden rounded bg-navy px-6 py-14 sm:px-12 lg:px-16">
             <Image src={images.custom.src} alt="" fill sizes="100vw" className="-z-10 object-cover opacity-35" />
-            <div className="absolute inset-0 -z-10 bg-linear-to-r from-navy via-navy/90 to-navy/40" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/90 to-navy/40" />
             <div className="max-w-2xl">
               <p className="eyebrow text-gold">Custom requirements</p>
               <h2 className="mt-3 text-[2rem] text-ivory sm:text-[2.6rem]">Looking for a Specific Grade, Colour or MFI?</h2>
@@ -483,7 +482,7 @@ export default function HomePage() {
                 className={`reveal group relative overflow-hidden rounded ${i === 0 ? "col-span-2 row-span-2" : ""} ${i === 3 ? "md:col-span-2" : ""} ${i === 7 ? "hidden md:block" : ""}`}
               >
                 <Image src={g.src} alt={g.alt} fill sizes={i === 0 ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"} className="object-cover transition duration-500 group-hover:scale-105" />
-                <span className="absolute inset-x-0 bottom-0 bg-linear-to-t from-navy-deep/80 to-transparent p-3 text-[0.85rem] font-semibold text-ivory opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/80 to-transparent p-3 text-[0.85rem] font-semibold text-ivory opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
                   {g.caption}
                 </span>
               </Link>

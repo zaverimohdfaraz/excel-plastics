@@ -12,7 +12,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "How much experience does Excel Plastics have?",
-        a: `Excel Plastics is a family-led business with over ${company.experienceYears} years of experience in the plastics trade. It is run by ${company.family.join(", ")}.`,
+        a: `Excel Plastics is a family-led business with over ${company.experienceYears} years of experience in the plastics industry. It is run by ${company.family.join(", ")}.`,
       },
       {
         q: "Where is Excel Plastics located?",
@@ -68,7 +68,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "What is the standard packing?",
-        a: "Packing is confirmed on enquiry. 25 kg bags are a common option in the trade, but please confirm packing for your order.",
+        a: "Packing is confirmed on enquiry. 25 kg bags are a common option in the industry, but please confirm packing for your order.",
       },
       {
         q: "How can I obtain a quotation?",
